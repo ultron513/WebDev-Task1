@@ -1,0 +1,133 @@
+:root{
+  --bg: #0b0f17;
+  --fg: #e6f1ff;
+  --muted:#9db0c9;
+  --accent:#7c5cff;
+  --accent-2:#00fffc;
+  --accent-3:#ff0066;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Inter, Arial, sans-serif;
+  color:var(--fg);
+  background:
+    radial-gradient(1200px 600px at 70% -20%, rgba(124,92,255,.15), transparent 60%),
+    radial-gradient(900px 500px at -10% 10%, rgba(0,255,252,.08), transparent 50%),
+    linear-gradient(180deg, #0b0f17 0%, #0a0c12 100%);
+}
+
+/* Header */
+.site-header{position:fixed; inset:0 0 auto 0; height:64px; display:flex; align-items:center; backdrop-filter:saturate(140%) blur(8px); background:rgba(11,15,23,.35); border-bottom:1px solid rgba(124,92,255,.15); z-index:10}
+.nav{max-width:1120px; margin:0 auto; padding:0 20px; width:100%; display:flex; align-items:center; justify-content:space-between}
+.brand{color:var(--fg); text-decoration:none; font-weight:700; letter-spacing:.3px}
+
+/* Hero */
+.hero{min-height:100vh; display:grid; place-items:center; padding:0 20px}
+.hero-inner{max-width:900px; text-align:center; margin-top:-40px}
+.tagline{color:var(--muted); font-size:1.125rem; margin:18px auto 28px; max-width:680px}
+.cta{
+  display:inline-block; background:linear-gradient(135deg, var(--accent), #5ad8ff);
+  color:#0a0c12; text-decoration:none; padding:12px 18px; border-radius:10px;
+  font-weight:700; box-shadow:0 10px 30px rgba(124,92,255,.25), inset 0 -2px 0 rgba(0,0,0,.2);
+  transition:transform .15s ease, box-shadow .15s ease;
+}
+.cta:hover{transform:translateY(-2px); box-shadow:0 16px 36px rgba(124,92,255,.35), inset 0 -2px 0 rgba(0,0,0,.25)}
+
+/* Glitch headline (CSS-only animation using @keyframes) */
+.glitch{
+  position:relative;
+  font-size: clamp(2.2rem, 6vw, 5rem);
+  line-height:1.05;
+  letter-spacing:.5px;
+  display:inline-block;
+  /* base color layers (RGB splits) */
+  filter: drop-shadow(0 0 6px rgba(124,92,255,.35));
+}
+.glitch span{
+  display:block;
+}
+.glitch span:nth-child(1){
+  color:var(--fg);
+  text-shadow:
+    0.02em 0 0 var(--accent-2),
+    -0.02em -0.02em 0 var(--accent-3);
+  animation: glitch-main 800ms infinite steps(1,end);
+}
+.glitch span:nth-child(2){
+  position:absolute; inset:0;
+  color:var(--fg);
+  mix-blend-mode:screen;
+  clip-path: inset(0 0 0 0);
+  text-shadow:
+    0.05em 0 0 var(--accent-2),
+    -0.03em -0.04em 0 var(--accent-3);
+  animation: glitch-slice 2.2s infinite;
+}
+.glitch span:nth-child(3){
+  position:absolute; inset:0;
+  color:var(--fg);
+  opacity:.75;
+  text-shadow:
+    -0.06em 0 0 var(--accent-2),
+    0.04em 0.03em 0 var(--accent-3);
+  animation: glitch-shift 1.6s infinite;
+}
+
+/* Keyframes — no transitions; pure @keyframes timing */
+@keyframes glitch-main{
+  0%,12%,100%{transform: none}
+  13%{transform: translate(.8px, -.8px)}
+  20%{transform: translate(-.8px, .8px)}
+  30%{transform: translate(1.2px, 0)}
+  40%{transform: translate(-1.2px, 0)}
+  50%{transform: translate(0, .6px)}
+  60%{transform: translate(0, -.6px)}
+  70%{transform: translate(.6px, .6px)}
+  80%{transform: translate(-.6px, -.6px)}
+  90%{transform: none}
+}
+
+@keyframes glitch-slice{
+  0%{clip-path: inset(0 0 85% 0)}
+  10%{clip-path: inset(0 0 10% 0); transform: translate(-2px, -1px)}
+  20%{clip-path: inset(85% 0 0 0); transform: translate(2px, 1px)}
+  30%{clip-path: inset(10% 0 75% 0)}
+  40%{clip-path: inset(40% 0 40% 0)}
+  50%{clip-path: inset(20% 0 60% 0)}
+  60%{clip-path: inset(60% 0 20% 0)}
+  70%{clip-path: inset(30% 0 50% 0); transform: translate(1px, -2px)}
+  80%{clip-path: inset(50% 0 30% 0); transform: translate(-1px, 2px)}
+  90%{clip-path: inset(0 0 0 0)}
+  100%{clip-path: inset(0 0 85% 0)}
+}
+
+@keyframes glitch-shift{
+  0%{transform: translate(0,0)}
+  14%{transform: translate(-1.5px, 1.5px)}
+  28%{transform: translate(1px, -1px)}
+  42%{transform: translate(0.5px, 0.5px)}
+  56%{transform: translate(-0.5px, -0.5px)}
+  70%{transform: translate(1.5px, -1px)}
+  84%{transform: translate(-1px, 1.5px)}
+  100%{transform: translate(0,0)}
+}
+
+/* Waitlist */
+.waitlist{max-width:720px; margin:80px auto; padding:0 20px; text-align:center}
+.waitlist-form{display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:10px}
+.waitlist-form input{
+  background:#0e1420; border:1px solid rgba(124,92,255,.35); color:var(--fg);
+  padding:12px 14px; border-radius:10px; min-width:260px; outline:none;
+}
+.waitlist-form button{
+  background:linear-gradient(135deg, var(--accent), #5ad8ff);
+  color:#0a0c12; border:none; padding:12px 18px; border-radius:10px; font-weight:700; cursor:pointer;
+  box-shadow:0 10px 30px rgba(124,92,255,.25), inset 0 -2px 0 rgba(0,0,0,.2);
+}
+.privacy{color:var(--muted); font-size:.9rem; width:100%; margin-top:6px}
+
+/* Footer */
+.site-footer{max-width:1120px; margin:80px auto 40px; padding:0 20px; color:var(--muted); text-align:center}
